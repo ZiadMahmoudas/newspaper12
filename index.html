@@ -1,0 +1,2966 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="الأفق نيوز - آخر الأخبار العربية والعالمية" />
+  <title>الأفق نيوز | الأخبار العربية والعالمية</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+ <style>
+    /* ============================================================
+   الأفق نيوز — style.css
+   Professional Arabic News Website Stylesheet
+   ============================================================ */
+
+/* ---- CSS Variables / Design Tokens ---- */
+:root {
+  --primary:       #C0392B;
+  --primary-dark:  #922B21;
+  --primary-light: #E74C3C;
+  --accent:        #F39C12;
+  --accent-dark:   #D68910;
+
+  --bg:            #F5F6FA;
+  --bg-alt:        #EAECF4;
+  --bg-dark-alt:   #1a2035;
+  --surface:       #FFFFFF;
+  --surface-hover: #F8F9FD;
+
+  --text-main:     #1A1D2E;
+  --text-muted:    #5A6070;
+  --text-light:    #8B94A8;
+  --text-inverse:  #FFFFFF;
+
+  --border:        #E2E6F0;
+  --border-strong: #CDD1DF;
+
+  --shadow-sm:   0 2px 8px rgba(26,29,46,.07);
+  --shadow-md:   0 4px 20px rgba(26,29,46,.10);
+  --shadow-lg:   0 8px 40px rgba(26,29,46,.13);
+  --shadow-card: 0 2px 12px rgba(26,29,46,.08);
+
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  18px;
+
+  --font-main:  'Cairo', sans-serif;
+  --font-serif: 'Amiri', serif;
+
+  --transition: .25s ease;
+  --transition-fast: .15s ease;
+
+  --container: 1280px;
+  --nav-h: 56px;
+  --header-h: 80px;
+  --topbar-h: 38px;
+}
+
+/* ---- Dark Mode Variables ---- */
+body.dark-mode {
+  --bg:         #0E1120;
+  --bg-alt:     #131729;
+  --surface:    #1A1D2E;
+  --surface-hover: #232741;
+  --text-main:  #E8EAF6;
+  --text-muted: #8B94A8;
+  --text-light: #5A6070;
+  --border:     #2A2F45;
+  --border-strong: #3A4060;
+  --shadow-sm:  0 2px 8px rgba(0,0,0,.25);
+  --shadow-md:  0 4px 20px rgba(0,0,0,.35);
+  --shadow-lg:  0 8px 40px rgba(0,0,0,.45);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--bg);
+  color: var(--text-main);
+  line-height: 1.7;
+  direction: rtl;
+  transition: background var(--transition), color var(--transition);
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a  { color: inherit; text-decoration: none; transition: color var(--transition); }
+ul { list-style: none; }
+button { cursor: pointer; border: none; background: none; font-family: var(--font-main); }
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+.bg-alt      { background: var(--bg-alt); }
+.bg-dark-alt { background: var(--bg-dark-alt); }
+
+/* ============================================================
+   TOP BAR
+   ============================================================ */
+.top-bar {
+  background: var(--text-main);
+  color: var(--text-inverse);
+  height: var(--topbar-h);
+  font-size: .82rem;
+}
+.top-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  gap: 16px;
+}
+.top-bar-date { display: flex; align-items: center; gap: 7px; color: #aab; font-size: .8rem; }
+.top-bar-slogan {
+  font-size: .78rem;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.top-bar-actions { display: flex; align-items: center; gap: 4px; }
+.top-bar-divider { width: 1px; height: 18px; background: rgba(255,255,255,.15); margin: 0 8px; }
+.social-icon {
+  width: 28px; height: 28px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  color: #aab;
+  font-size: .78rem;
+  transition: color var(--transition), background var(--transition);
+}
+.social-icon:hover { color: #fff; background: rgba(255,255,255,.12); }
+
+.dark-mode-toggle,
+.search-trigger {
+  width: 32px; height: 32px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-sm);
+  color: #ccc;
+  font-size: .85rem;
+  transition: color var(--transition), background var(--transition);
+}
+.dark-mode-toggle:hover, .search-trigger:hover { color: #fff; background: rgba(255,255,255,.12); }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  height: var(--header-h);
+  transition: background var(--transition);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  gap: 24px;
+}
+.site-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.logo-icon {
+  width: 48px; height: 48px;
+  background: var(--primary);
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  font-size: 1.4rem;
+  box-shadow: 0 4px 15px rgba(192,57,43,.35);
+}
+.logo-name {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.1;
+}
+.logo-tagline {
+  display: block;
+  font-size: .7rem;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.header-banner {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.banner-placeholder {
+  width: 100%;
+  max-width: 728px;
+  height: 60px;
+  background: var(--bg);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-light);
+  font-size: .78rem;
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px; height: 40px;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition);
+  flex-shrink: 0;
+}
+.hamburger:hover { background: var(--bg); }
+.hamburger span {
+  display: block;
+  height: 2px;
+  background: var(--text-main);
+  border-radius: 2px;
+  transition: transform .3s ease, opacity .3s ease;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ============================================================
+   MAIN NAVIGATION
+   ============================================================ */
+.main-nav {
+  background: var(--primary);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 15px rgba(192,57,43,.3);
+  transition: background var(--transition);
+}
+.nav-list {
+  display: flex;
+  align-items: center;
+  height: var(--nav-h);
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-list::-webkit-scrollbar { display: none; }
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 16px;
+  height: var(--nav-h);
+  color: rgba(255,255,255,.88);
+  font-size: .9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color var(--transition), background var(--transition);
+  border-bottom: 3px solid transparent;
+}
+.nav-link:hover, .nav-item.active .nav-link {
+  color: #fff;
+  background: rgba(255,255,255,.12);
+  border-bottom-color: var(--accent);
+}
+.nav-contact .nav-link {
+  background: var(--accent);
+  color: #fff;
+  margin-right: auto;
+  border-radius: 0;
+}
+.nav-contact .nav-link:hover { background: var(--accent-dark); }
+
+/* Mobile Menu */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: -320px;
+  width: 300px;
+  height: 100vh;
+  background: var(--surface);
+  z-index: 2000;
+  transition: right .35s cubic-bezier(.4,0,.2,1);
+  box-shadow: var(--shadow-lg);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+.mobile-menu.open { right: 0; }
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+  z-index: 1900;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+}
+.menu-overlay.open { opacity: 1; pointer-events: all; }
+
+.mobile-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  background: var(--primary);
+  color: #fff;
+}
+.mobile-logo { font-size: 1.2rem; font-weight: 800; }
+.mobile-close { color: #fff; font-size: 1.2rem; }
+
+.mobile-nav-list { padding: 12px 0; flex: 1; }
+.mobile-nav-list li a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 20px;
+  font-size: .95rem;
+  color: var(--text-main);
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition), color var(--transition);
+}
+.mobile-nav-list li a:hover { background: var(--bg); color: var(--primary); }
+.mobile-nav-list li a i { width: 20px; color: var(--primary); }
+
+.mobile-social {
+  display: flex;
+  gap: 12px;
+  padding: 20px;
+  border-top: 1px solid var(--border);
+}
+.mobile-social a {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted);
+  font-size: .85rem;
+  transition: background var(--transition), color var(--transition);
+}
+.mobile-social a:hover { background: var(--primary); color: #fff; }
+
+/* ============================================================
+   BREAKING NEWS TICKER
+   ============================================================ */
+.breaking-bar {
+  background: var(--surface);
+  border-bottom: 2px solid var(--border);
+  height: 42px;
+  overflow: hidden;
+}
+.breaking-inner {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: 0;
+}
+.breaking-label {
+  background: var(--primary);
+  color: #fff;
+  padding: 0 16px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: .82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%);
+  padding-left: 24px;
+}
+.ticker-wrapper {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  padding: 0 16px;
+}
+.ticker-wrapper::before,
+.ticker-wrapper::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 40px;
+  z-index: 2;
+}
+.ticker-wrapper::before { right: 0; background: linear-gradient(to right, transparent, var(--surface)); }
+.ticker-wrapper::after  { left: 0; background: linear-gradient(to left, transparent, var(--surface)); }
+
+.ticker-track {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  white-space: nowrap;
+  animation: ticker-scroll 40s linear infinite;
+}
+.ticker-item { font-size: .88rem; color: var(--text-main); }
+.ticker-sep { color: var(--primary); font-size: .7rem; }
+
+@keyframes ticker-scroll {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ============================================================
+   HERO SLIDER
+   ============================================================ */
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+.hero-slider { position: relative; height: 560px; }
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .7s ease;
+}
+.hero-slide.active { opacity: 1; }
+
+.slide-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.04);
+  transition: transform 7s ease;
+}
+.hero-slide.active .slide-bg { transform: scale(1); }
+.slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(10,10,20,.9) 0%,
+    rgba(10,10,20,.6) 50%,
+    rgba(10,10,20,.25) 100%
+  );
+}
+.hero-slide .container { position: relative; height: 100%; }
+.slide-content {
+  position: absolute;
+  bottom: 60px;
+  right: 20px;
+  left: 40%;
+  color: #fff;
+  animation: slideUp .6s ease forwards;
+  animation-play-state: paused;
+}
+.hero-slide.active .slide-content { animation-play-state: running; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.slide-category {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+  letter-spacing: .5px;
+}
+.slide-title {
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 800;
+  line-height: 1.4;
+  margin-bottom: 14px;
+  text-shadow: 0 2px 12px rgba(0,0,0,.4);
+}
+.slide-desc {
+  font-size: .95rem;
+  color: rgba(255,255,255,.82);
+  line-height: 1.7;
+  margin-bottom: 20px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.slide-meta { display: flex; gap: 20px; font-size: .8rem; color: rgba(255,255,255,.65); margin-bottom: 22px; }
+
+.btn-read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 24px;
+  border-radius: 30px;
+  font-size: .88rem;
+  font-weight: 700;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  box-shadow: 0 4px 20px rgba(192,57,43,.45);
+}
+.btn-read-more:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(192,57,43,.55);
+}
+.btn-read-more.sm { font-size: .82rem; padding: 8px 20px; }
+
+/* Slider Buttons */
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px; height: 44px;
+  background: rgba(255,255,255,.15);
+  backdrop-filter: blur(6px);
+  border-radius: 50%;
+  color: #fff;
+  font-size: .9rem;
+  z-index: 10;
+  transition: background var(--transition), transform var(--transition);
+  border: 1px solid rgba(255,255,255,.25);
+}
+.slider-btn:hover { background: rgba(255,255,255,.28); transform: translateY(-50%) scale(1.1); }
+.slider-prev { right: 20px; }
+.slider-next { left: 20px; }
+
+/* Dots */
+.slider-dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+.slider-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.4);
+  border: none;
+  cursor: pointer;
+  transition: background var(--transition), width var(--transition);
+}
+.slider-dot.active { background: #fff; width: 24px; border-radius: 4px; }
+
+/* ============================================================
+   LAYOUT: MAIN + SIDEBAR
+   ============================================================ */
+.main-sidebar-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 32px;
+  padding: 40px 0;
+}
+
+/* ============================================================
+   SECTION HEADERS
+   ============================================================ */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--border);
+  position: relative;
+}
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-main);
+  position: relative;
+}
+.section-title span { color: var(--primary); }
+.section-title::before {
+  content: '';
+  position: absolute;
+  bottom: -16px;
+  right: 0;
+  width: 50px;
+  height: 3px;
+  background: var(--primary);
+  border-radius: 3px;
+}
+
+.cat-marker::before { background: var(--primary); }
+.local-marker .section-title::before,
+.local-marker::before { background: #2980B9; }
+.world-marker .section-title::before,
+.world-marker::before { background: #27AE60; }
+.econ-marker .section-title::before,
+.econ-marker::before { background: var(--accent); }
+.sports-marker .section-title::before,
+.sports-marker::before { background: #8E44AD; }
+.tech-marker .section-title::before,
+.tech-marker::before { background: #16A085; }
+
+.view-all-link {
+  font-size: .82rem;
+  color: var(--primary);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: gap var(--transition);
+}
+.view-all-link:hover { gap: 8px; }
+
+/* ============================================================
+   FILTER TABS
+   ============================================================ */
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.filter-tab {
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  transition: all var(--transition);
+  font-family: var(--font-main);
+}
+.filter-tab.active,
+.filter-tab:hover {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* ============================================================
+   NEWS CARDS — GRID
+   ============================================================ */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.news-card {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), box-shadow var(--transition);
+  border: 1px solid var(--border);
+}
+.news-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+.card-image-link {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+.card-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+.news-card:hover .card-img { transform: scale(1.04); }
+
+.card-category {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .3px;
+  color: #fff;
+}
+.cat-local   { background: #2980B9; }
+.cat-world   { background: #27AE60; }
+.cat-economy { background: var(--accent); }
+.cat-sports  { background: #8E44AD; }
+.cat-tech    { background: #16A085; }
+.cat-arts    { background: #E91E63; }
+.cat-opinion { background: #FF6F00; }
+
+.card-body { padding: 18px; }
+.card-title {
+  font-size: .98rem;
+  font-weight: 700;
+  line-height: 1.55;
+  margin-bottom: 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-title a { color: var(--text-main); }
+.card-title a:hover { color: var(--primary); }
+.card-excerpt {
+  font-size: .85rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin-bottom: 14px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.card-date { font-size: .78rem; color: var(--text-light); display: flex; align-items: center; gap: 5px; }
+.card-read-more {
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--transition);
+}
+.card-read-more:hover { border-bottom-color: var(--primary); }
+
+/* ============================================================
+   SIDEBAR WIDGETS
+   ============================================================ */
+.sidebar { display: flex; flex-direction: column; gap: 24px; }
+.widget {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border);
+}
+.widget-header {
+  padding: 14px 18px;
+  border-bottom: 2px solid var(--border);
+  background: var(--bg);
+}
+.widget-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.widget-title i { color: var(--primary); }
+
+/* Trending */
+.trending-list { padding: 10px 0; }
+.trending-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition);
+}
+.trending-item:last-child { border-bottom: none; }
+.trending-item:hover { background: var(--bg); }
+.trend-num {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--border-strong);
+  line-height: 1;
+  flex-shrink: 0;
+  font-family: var(--font-serif);
+  min-width: 32px;
+}
+.trending-item:nth-child(1) .trend-num { color: var(--primary); }
+.trending-item:nth-child(2) .trend-num { color: var(--accent); }
+.trending-item:nth-child(3) .trend-num { color: #7f8c8d; }
+.trend-title {
+  font-size: .87rem;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.5;
+  display: block;
+  margin-bottom: 4px;
+  transition: color var(--transition);
+}
+.trend-title:hover { color: var(--primary); }
+.trend-meta { font-size: .75rem; color: var(--text-light); display: flex; align-items: center; gap: 5px; }
+
+/* Weather */
+.weather-content { padding: 20px; }
+.weather-main { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.weather-icon { font-size: 2.5rem; color: var(--accent); }
+.weather-temp { font-size: 2.8rem; font-weight: 900; color: var(--text-main); line-height: 1; }
+.weather-city { font-size: .88rem; color: var(--text-muted); }
+.weather-details { display: flex; gap: 16px; flex-wrap: wrap; }
+.weather-detail { font-size: .82rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+.weather-detail i { color: var(--primary); }
+
+/* Ad Widget */
+.ad-widget { border: none; box-shadow: none; }
+.ad-placeholder {
+  background: var(--bg-alt);
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-light);
+  gap: 4px;
+}
+.ad-placeholder span { font-size: .88rem; }
+.ad-placeholder small { font-size: .75rem; }
+
+/* Tags */
+.tags-cloud { padding: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  padding: 5px 14px;
+  border-radius: 20px;
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: .78rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  transition: all var(--transition);
+}
+.tag:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ============================================================
+   CATEGORY SECTIONS
+   ============================================================ */
+.category-section { padding: 50px 0; }
+
+/* Featured Grid */
+.featured-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 28px;
+}
+.featured-big {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  transition: transform var(--transition);
+}
+.featured-big:hover { transform: translateY(-3px); }
+.featured-img-link { display: block; position: relative; overflow: hidden; }
+.featured-img-link img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+.featured-big:hover img { transform: scale(1.03); }
+.featured-cat {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: .75rem;
+  font-weight: 700;
+  color: #fff;
+}
+.featured-body { padding: 22px; }
+.featured-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.5;
+  margin-bottom: 12px;
+  color: var(--text-main);
+}
+.featured-title a:hover { color: var(--primary); }
+.featured-excerpt { font-size: .9rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 16px; }
+.featured-meta { display: flex; gap: 20px; font-size: .8rem; color: var(--text-light); margin-bottom: 16px; }
+.featured-meta i { color: var(--primary); margin-left: 5px; }
+
+/* Featured List */
+.featured-list { display: flex; flex-direction: column; gap: 16px; }
+
+/* Mini Card */
+.mini-card {
+  display: flex;
+  gap: 14px;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  padding: 12px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+  align-items: flex-start;
+}
+.mini-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.mini-img-link { flex-shrink: 0; display: block; overflow: hidden; border-radius: var(--radius-sm); }
+.mini-img-link img { width: 110px; height: 75px; object-fit: cover; transition: transform .4s ease; }
+.mini-card:hover .mini-img-link img { transform: scale(1.06); }
+.mini-body { flex: 1; }
+.mini-cat {
+  font-size: .7rem;
+  font-weight: 700;
+  color: #fff;
+  padding: 2px 10px;
+  border-radius: 10px;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+.mini-title {
+  font-size: .88rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text-main);
+  margin-bottom: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mini-title a:hover { color: var(--primary); }
+.mini-date { font-size: .75rem; color: var(--text-light); display: flex; align-items: center; gap: 5px; }
+
+/* Three Col Grid */
+.three-col-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* ============================================================
+   TWO-CAT SECTION (Economy + Sports)
+   ============================================================ */
+.two-cat-section { padding: 50px 0; }
+.two-cat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+}
+.cat-col {}
+.mini-card.horizontal {
+  flex-direction: row;
+  margin-bottom: 0;
+}
+.mini-card.horizontal .mini-img-link img { width: 100px; height: 70px; }
+
+/* ============================================================
+   TECH SECTION
+   ============================================================ */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.tech-card {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: relative;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.tech-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+.tech-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; opacity: .85; transition: opacity .4s; }
+.tech-card:hover img { opacity: 1; }
+.tech-icon-wrap {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 36px; height: 36px;
+  background: rgba(0,0,0,.4);
+  backdrop-filter: blur(6px);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  font-size: .85rem;
+  z-index: 2;
+}
+.tech-body { padding: 18px; }
+.tech-body h3 { font-size: .95rem; font-weight: 700; color: #e0e5f0; line-height: 1.5; margin: 10px 0 12px; }
+.tech-body h3 a:hover { color: #7ec8e3; }
+.bg-dark-alt .card-date { color: #8B94A8; }
+.bg-dark-alt .card-read-more { color: #7ec8e3; }
+
+/* ============================================================
+   OPINION SECTION
+   ============================================================ */
+.opinion-section { padding: 50px 0; background: var(--bg-alt); }
+.opinion-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.opinion-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border);
+  transition: transform var(--transition), box-shadow var(--transition);
+  border-top: 4px solid var(--primary);
+}
+.opinion-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.opinion-author { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.author-avatar {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--border);
+}
+.author-info strong { display: block; font-size: .92rem; font-weight: 700; color: var(--text-main); }
+.author-info span { font-size: .78rem; color: var(--primary); }
+.opinion-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--text-main);
+  margin-bottom: 12px;
+}
+.opinion-title a:hover { color: var(--primary); }
+.opinion-excerpt { font-size: .85rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 16px; }
+.opinion-read-more {
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap var(--transition);
+}
+.opinion-read-more:hover { gap: 10px; }
+
+/* ============================================================
+   VIDEO SECTION
+   ============================================================ */
+.video-section { padding: 50px 0; }
+.video-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 28px;
+}
+.video-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+}
+.video-thumb { position: relative; overflow: hidden; }
+.video-thumb img { width: 100%; aspect-ratio: 16/9; object-fit: cover; transition: transform .5s ease; }
+.video-card:hover .video-thumb img { transform: scale(1.04); }
+
+.play-btn {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px; height: 60px;
+  background: rgba(192,57,43,.9);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 1.1rem;
+  transition: transform var(--transition), background var(--transition);
+  box-shadow: 0 4px 20px rgba(0,0,0,.3);
+  padding-right: 2px;
+}
+.play-btn:hover { background: var(--primary); transform: translate(-50%, -50%) scale(1.1); }
+.play-btn-sm {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 38px; height: 38px;
+  background: rgba(192,57,43,.85);
+  border-radius: 50%;
+  color: #fff;
+  font-size: .8rem;
+  transition: transform var(--transition);
+  padding-right: 2px;
+}
+.play-btn-sm:hover { transform: translate(-50%, -50%) scale(1.12); }
+.video-duration {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(0,0,0,.7);
+  color: #fff;
+  font-size: .72rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.video-body { padding: 20px; }
+.video-body h3 { font-size: 1.05rem; font-weight: 700; color: var(--text-main); margin-bottom: 10px; line-height: 1.5; }
+.video-body h3 a:hover { color: var(--primary); }
+.video-body p { font-size: .88rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 14px; }
+
+.video-list { display: flex; flex-direction: column; gap: 16px; }
+.video-mini {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.video-mini-thumb { position: relative; overflow: hidden; border-radius: var(--radius-sm); flex-shrink: 0; }
+.video-mini-thumb img { width: 130px; height: 80px; object-fit: cover; transition: transform .4s; }
+.video-mini:hover .video-mini-thumb img { transform: scale(1.06); }
+.video-mini-body { flex: 1; }
+.video-mini-body h4 { font-size: .88rem; font-weight: 700; line-height: 1.5; color: var(--text-main); margin-bottom: 6px; }
+.video-mini-body h4 a:hover { color: var(--primary); }
+
+/* ============================================================
+   NEWSLETTER SECTION
+   ============================================================ */
+.newsletter-section { position: relative; overflow: hidden; }
+.newsletter-bg {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, #8B0000 50%, #1a0505 100%);
+  position: relative;
+  padding: 60px 0;
+}
+.newsletter-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.newsletter-inner {
+  position: relative;
+  text-align: center;
+  color: #fff;
+  max-width: 650px;
+  margin: 0 auto;
+}
+.newsletter-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  color: rgba(255,255,255,.7);
+}
+.newsletter-inner h2 { font-size: 1.9rem; font-weight: 900; margin-bottom: 12px; }
+.newsletter-inner > p { font-size: 1rem; color: rgba(255,255,255,.75); margin-bottom: 28px; }
+
+.newsletter-form {}
+.newsletter-inputs {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.newsletter-inputs input {
+  flex: 1;
+  min-width: 200px;
+  padding: 12px 20px;
+  border: 2px solid rgba(255,255,255,.2);
+  border-radius: 30px;
+  background: rgba(255,255,255,.1);
+  color: #fff;
+  font-size: .92rem;
+  font-family: var(--font-main);
+  outline: none;
+  transition: border-color var(--transition), background var(--transition);
+  text-align: right;
+}
+.newsletter-inputs input::placeholder { color: rgba(255,255,255,.5); }
+.newsletter-inputs input:focus { border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.15); }
+.newsletter-inputs input.error { border-color: #ff6b6b; }
+
+.btn-subscribe {
+  padding: 12px 28px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 30px;
+  font-size: .92rem;
+  font-weight: 700;
+  font-family: var(--font-main);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background var(--transition), transform var(--transition);
+  white-space: nowrap;
+}
+.btn-subscribe:hover { background: var(--accent-dark); transform: translateY(-2px); }
+
+.newsletter-msg {
+  margin-top: 14px;
+  font-size: .88rem;
+  height: 20px;
+  transition: all .3s;
+}
+.newsletter-msg.success { color: #6fcf97; }
+.newsletter-msg.error { color: #ff6b6b; }
+.newsletter-note {
+  margin-top: 16px;
+  font-size: .78rem;
+  color: rgba(255,255,255,.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer { background: #0d0f1a; color: #a0a8c0; }
+.footer-top { padding: 60px 0 40px; }
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.4fr;
+  gap: 40px;
+}
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 16px;
+}
+.footer-logo i { color: var(--primary); font-size: 1.5rem; }
+.footer-about p { font-size: .88rem; line-height: 1.8; margin-bottom: 20px; }
+.footer-social { display: flex; gap: 10px; flex-wrap: wrap; }
+.footer-social a {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.06);
+  display: flex; align-items: center; justify-content: center;
+  color: #a0a8c0;
+  font-size: .82rem;
+  transition: background var(--transition), color var(--transition);
+}
+.footer-social a:hover { background: var(--primary); color: #fff; }
+.footer-heading {
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-links a {
+  font-size: .88rem;
+  color: #a0a8c0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color var(--transition), gap var(--transition);
+}
+.footer-links a i { font-size: .7rem; color: var(--primary); }
+.footer-links a:hover { color: #fff; gap: 12px; }
+.contact-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+.contact-list li { display: flex; gap: 10px; font-size: .88rem; align-items: flex-start; }
+.contact-list li i { color: var(--primary); margin-top: 3px; flex-shrink: 0; }
+.app-btns { display: flex; flex-direction: column; gap: 10px; }
+.app-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-size: .85rem;
+  transition: background var(--transition), border-color var(--transition);
+}
+.app-btn:hover { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.25); }
+.app-btn i { font-size: 1.3rem; }
+.app-btn span { display: flex; flex-direction: column; line-height: 1.2; }
+.app-btn small { font-size: .68rem; color: #a0a8c0; }
+
+.footer-bottom {
+  background: #080a12;
+  padding: 18px 0;
+  border-top: 1px solid rgba(255,255,255,.05);
+}
+.footer-bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: .82rem;
+}
+
+/* ============================================================
+   SCROLL TO TOP
+   ============================================================ */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 28px;
+  left: 28px;
+  width: 44px; height: 44px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 50%;
+  font-size: .9rem;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+  transition: opacity var(--transition), transform var(--transition), background var(--transition);
+  z-index: 500;
+}
+.scroll-top-btn.visible { opacity: 1; pointer-events: all; transform: translateY(0); }
+.scroll-top-btn:hover { background: var(--primary-dark); }
+
+/* ============================================================
+   SEARCH OVERLAY
+   ============================================================ */
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,12,25,.96);
+  z-index: 3000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 80px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+.search-overlay.open { opacity: 1; pointer-events: all; }
+.search-overlay-inner { width: 100%; max-width: 700px; padding: 0 20px; position: relative; }
+.search-close-btn {
+  position: absolute;
+  top: -50px;
+  left: 20px;
+  width: 40px; height: 40px;
+  background: rgba(255,255,255,.1);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 1rem;
+  transition: background var(--transition);
+}
+.search-close-btn:hover { background: rgba(255,255,255,.2); }
+.search-box-wrapper h2 { color: #fff; font-size: 1.5rem; margin-bottom: 20px; font-weight: 700; }
+.search-input-group { display: flex; gap: 0; }
+.search-input-group input {
+  flex: 1;
+  padding: 14px 20px;
+  border: 2px solid rgba(255,255,255,.15);
+  border-left: none;
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  font-size: 1rem;
+  font-family: var(--font-main);
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  outline: none;
+  text-align: right;
+}
+.search-input-group input::placeholder { color: rgba(255,255,255,.4); }
+.search-input-group button {
+  padding: 0 22px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 1rem;
+  transition: background var(--transition);
+}
+.search-input-group button:hover { background: var(--primary-dark); }
+.search-results { margin-top: 24px; }
+.search-result-item {
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+.search-result-item:hover { background: rgba(255,255,255,.12); }
+.search-result-item h4 { color: #fff; font-size: .95rem; margin-bottom: 4px; }
+.search-result-item p { color: rgba(255,255,255,.55); font-size: .82rem; }
+.search-no-result { color: rgba(255,255,255,.5); font-size: .95rem; margin-top: 20px; text-align: center; }
+
+/* ============================================================
+   REVEAL ON SCROLL ANIMATION
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   RESPONSIVE — TABLET (≤ 1024px)
+   ============================================================ */
+@media (max-width: 1024px) {
+  .main-sidebar-layout { grid-template-columns: 1fr; }
+  .sidebar { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .featured-grid { grid-template-columns: 1fr; }
+  .featured-list { flex-direction: row; flex-wrap: wrap; }
+  .featured-list .mini-card { flex: 1 1 calc(50% - 8px); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .video-grid { grid-template-columns: 1fr; }
+  .video-list { flex-direction: row; flex-wrap: wrap; }
+  .video-mini { flex: 1 1 calc(50% - 8px); }
+  .header-banner { display: none; }
+  .hamburger { display: flex; }
+  .nav-list { display: none; }
+  .top-bar-slogan { display: none; }
+}
+
+/* ============================================================
+   RESPONSIVE — MOBILE (≤ 768px)
+   ============================================================ */
+@media (max-width: 768px) {
+  :root { --header-h: 64px; }
+
+  .news-grid { grid-template-columns: 1fr; }
+  .three-col-grid { grid-template-columns: 1fr; }
+  .two-cat-grid { grid-template-columns: 1fr; }
+  .tech-grid { grid-template-columns: 1fr; }
+  .opinion-grid { grid-template-columns: 1fr; }
+  .sidebar { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+  .footer-bottom-inner { flex-direction: column; text-align: center; gap: 8px; }
+
+  .hero-slider { height: 400px; }
+  .slide-content { right: 20px; left: 20px; bottom: 40px; }
+  .slide-title { font-size: 1.2rem; }
+  .slide-desc { display: none; }
+
+  .breaking-bar .container { padding: 0; }
+  .breaking-label { font-size: .75rem; padding: 0 12px 0 20px; }
+
+  .newsletter-inputs { flex-direction: column; align-items: stretch; }
+  .newsletter-inputs input { width: 100%; }
+  .btn-subscribe { width: 100%; justify-content: center; }
+
+  .featured-list { flex-direction: column; }
+  .featured-list .mini-card { flex: 1 1 100%; }
+  .video-mini { flex: 1 1 100%; }
+
+  .scroll-top-btn { bottom: 20px; left: 20px; width: 38px; height: 38px; }
+  .slider-btn { width: 36px; height: 36px; font-size: .8rem; }
+
+  .section-title { font-size: 1.1rem; }
+  .category-section { padding: 36px 0; }
+  .two-cat-section { padding: 36px 0; }
+  .opinion-section { padding: 36px 0; }
+  .video-section { padding: 36px 0; }
+  .newsletter-bg { padding: 40px 0; }
+
+  .top-bar-date { display: none; }
+}
+
+@media (max-width: 480px) {
+  .hero-slider { height: 320px; }
+  .filter-tabs { gap: 6px; }
+  .filter-tab { padding: 5px 12px; font-size: .78rem; }
+  .main-sidebar-layout { padding: 24px 0; }
+  .app-btns { flex-direction: row; }
+}
+ </style>
+</head>
+<body class="light-mode">
+
+  <!-- ============================================================
+       SEARCH OVERLAY
+  ============================================================ -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-overlay-inner">
+      <button class="search-close-btn" id="searchCloseBtn" aria-label="إغلاق البحث">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="search-box-wrapper">
+        <h2>ابحث في الموقع</h2>
+        <div class="search-input-group">
+          <input type="text" id="searchInput" placeholder="اكتب ما تبحث عنه..." autocomplete="off" />
+          <button id="searchSubmitBtn"><i class="fas fa-search"></i></button>
+        </div>
+        <div class="search-results" id="searchResults"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       TOP BAR
+  ============================================================ -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-bar-inner">
+        <!-- Date -->
+        <div class="top-bar-date">
+          <i class="far fa-calendar-alt"></i>
+          <span id="currentDate"></span>
+        </div>
+        <!-- Slogan -->
+        <div class="top-bar-slogan">نقل الحقيقة — بلا حدود</div>
+        <!-- Social + Actions -->
+        <div class="top-bar-actions">
+          <a href="#" class="social-icon" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon" aria-label="تويتر"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" class="social-icon" aria-label="انستغرام"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-icon" aria-label="تيك توك"><i class="fab fa-tiktok"></i></a>
+          <div class="top-bar-divider"></div>
+          <button class="dark-mode-toggle" id="darkModeToggle" aria-label="تبديل الوضع المظلم">
+            <i class="fas fa-moon" id="darkModeIcon"></i>
+          </button>
+          <button class="search-trigger" id="searchTrigger" aria-label="بحث">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       HEADER / LOGO
+  ============================================================ -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <!-- Logo -->
+        <a href="#" class="site-logo">
+          <div class="logo-icon"><i class="fas fa-globe-asia"></i></div>
+          <div class="logo-text">
+            <span class="logo-name">الأفق نيوز</span>
+            <span class="logo-tagline">Ufuq News</span>
+          </div>
+        </a>
+        <!-- Banner Ad Placeholder -->
+        <!-- <div class="header-banner">
+          <div class="banner-placeholder">
+            <span>إعلان 728 × 90</span>
+          </div>
+        </div> -->
+        <!-- Mobile Hamburger -->
+        <button class="hamburger" id="hamburger" aria-label="القائمة" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav class="main-nav" id="mainNav">
+    <div class="container">
+      <ul class="nav-list" id="navList">
+        <li class="nav-item active"><a href="#home" class="nav-link"><i class="fas fa-home"></i> الرئيسية</a></li>
+        <li class="nav-item"><a href="#local" class="nav-link">أخبار محلية</a></li>
+        <li class="nav-item"><a href="#world" class="nav-link">أخبار عالمية</a></li>
+        <li class="nav-item"><a href="#economy" class="nav-link">اقتصاد</a></li>
+        <li class="nav-item"><a href="#sports" class="nav-link">رياضة</a></li>
+        <li class="nav-item"><a href="#tech" class="nav-link">تقنية</a></li>
+        <li class="nav-item"><a href="#opinion" class="nav-link">رأي وتحليل</a></li>
+        <li class="nav-item"><a href="#arts" class="nav-link">فن وثقافة</a></li>
+        <li class="nav-item"><a href="#video" class="nav-link"><i class="fas fa-play-circle"></i> فيديو</a></li>
+        <li class="nav-item nav-contact"><a href="#contact" class="nav-link">اتصل بنا</a></li>
+      </ul>
+    </div>
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-menu-header">
+        <span class="mobile-logo">الأفق نيوز</span>
+        <button class="mobile-close" id="mobileClose"><i class="fas fa-times"></i></button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="#home"><i class="fas fa-home"></i> الرئيسية</a></li>
+        <li><a href="#local"><i class="fas fa-map-marker-alt"></i> أخبار محلية</a></li>
+        <li><a href="#world"><i class="fas fa-globe"></i> أخبار عالمية</a></li>
+        <li><a href="#economy"><i class="fas fa-chart-line"></i> اقتصاد</a></li>
+        <li><a href="#sports"><i class="fas fa-futbol"></i> رياضة</a></li>
+        <li><a href="#tech"><i class="fas fa-microchip"></i> تقنية</a></li>
+        <li><a href="#opinion"><i class="fas fa-pen-nib"></i> رأي وتحليل</a></li>
+        <li><a href="#arts"><i class="fas fa-palette"></i> فن وثقافة</a></li>
+        <li><a href="#video"><i class="fas fa-play-circle"></i> فيديو</a></li>
+        <li><a href="#contact"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+      </ul>
+      <div class="mobile-social">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-x-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="menu-overlay" id="menuOverlay"></div>
+  </nav>
+
+  <!-- ============================================================
+       BREAKING NEWS TICKER
+  ============================================================ -->
+  <div class="breaking-bar">
+    <div class="container">
+      <div class="breaking-inner">
+        <span class="breaking-label"><i class="fas fa-bolt"></i> عاجل</span>
+        <div class="ticker-wrapper">
+          <div class="ticker-track" id="tickerTrack">
+            <span class="ticker-item">القمة العربية تعقد اجتماعاً طارئاً لبحث التطورات الأمنية في المنطقة</span>
+            <span class="ticker-sep">◆</span>
+            <span class="ticker-item">البنك المركزي يُعلن رفع أسعار الفائدة 0.5% في قراره الأخير</span>
+            <span class="ticker-sep">◆</span>
+            <span class="ticker-item">المنتخب الوطني يتأهل إلى نهائيات كأس العالم للمرة الثانية</span>
+            <span class="ticker-sep">◆</span>
+            <span class="ticker-item">إطلاق أول قمر صناعي عربي للاتصالات من الجيل الخامس</span>
+            <span class="ticker-sep">◆</span>
+            <span class="ticker-item">اجتماع وزاري عاجل لمناقشة أزمة المياه وخطة الأمن الغذائي</span>
+            <span class="ticker-sep">◆</span>
+            <span class="ticker-item">توقيع اتفاقيات تجارية كبرى مع دول آسيا تبلغ قيمتها 12 مليار دولار</span>
+            <span class="ticker-sep">◆</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MAIN CONTENT
+  ============================================================ -->
+  <main id="home">
+
+    <!-- ---- HERO SLIDER ---- -->
+    <section class="hero-section">
+      <div class="hero-slider" id="heroSlider">
+
+        <!-- Slide 1 -->
+        <div class="hero-slide active" data-index="0">
+          <div class="slide-bg" style="background-image: url('https://picsum.photos/seed/news1/1400/700')"></div>
+          <div class="slide-overlay"></div>
+          <div class="container">
+            <div class="slide-content">
+              <span class="slide-category">أخبار عالمية</span>
+              <h1 class="slide-title">قمة دولية تاريخية تجمع قادة العالم لمناقشة مستقبل المناخ والطاقة النظيفة</h1>
+              <p class="slide-desc">اجتمع قادة أكثر من خمسين دولة في مؤتمر استثنائي لوضع خارطة طريق عالمية لمكافحة التغير المناخي وتسريع التحول نحو مصادر الطاقة المتجددة.</p>
+              <div class="slide-meta">
+                <span><i class="far fa-clock"></i> منذ ساعتين</span>
+                <span><i class="far fa-user"></i> محرر السياسة الدولية</span>
+              </div>
+              <a href="#" class="btn-read-more">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="hero-slide" data-index="1">
+          <div class="slide-bg" style="background-image: url('https://picsum.photos/seed/news2/1400/700')"></div>
+          <div class="slide-overlay"></div>
+          <div class="container">
+            <div class="slide-content">
+              <span class="slide-category">اقتصاد</span>
+              <h1 class="slide-title">صندوق الثروة السيادي يضخ استثمارات بقيمة 50 مليار دولار في قطاعات التكنولوجيا والبنية التحتية</h1>
+              <p class="slide-desc">أعلن صندوق الثروة الوطني عن حزمة استثمارية ضخمة تستهدف تنويع الاقتصاد وخلق مئات الآلاف من فرص العمل في السنوات العشر القادمة.</p>
+              <div class="slide-meta">
+                <span><i class="far fa-clock"></i> منذ 4 ساعات</span>
+                <span><i class="far fa-user"></i> محرر الاقتصاد</span>
+              </div>
+              <a href="#" class="btn-read-more">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="hero-slide" data-index="2">
+          <div class="slide-bg" style="background-image: url('https://picsum.photos/seed/news3/1400/700')"></div>
+          <div class="slide-overlay"></div>
+          <div class="container">
+            <div class="slide-content">
+              <span class="slide-category">تقنية</span>
+              <h1 class="slide-title">شركة ناشئة عربية تُطلق منصة ذكاء اصطناعي تُحدث ثورة في تعليم اللغة العربية</h1>
+              <p class="slide-desc">حققت شركة تقنية ناشئة اختراقاً علمياً بإطلاق نظام ذكاء اصطناعي متقدم قادر على تعليم اللغة العربية بكل لهجاتها بدقة غير مسبوقة.</p>
+              <div class="slide-meta">
+                <span><i class="far fa-clock"></i> منذ 6 ساعات</span>
+                <span><i class="far fa-user"></i> محرر التقنية</span>
+              </div>
+              <a href="#" class="btn-read-more">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <!-- Slider Controls -->
+      <button class="slider-btn slider-prev" id="sliderPrev" aria-label="الخبر السابق"><i class="fas fa-chevron-right"></i></button>
+      <button class="slider-btn slider-next" id="sliderNext" aria-label="الخبر التالي"><i class="fas fa-chevron-left"></i></button>
+      <div class="slider-dots" id="sliderDots"></div>
+    </section>
+
+    <!-- ============================================================
+         LATEST NEWS + SIDEBAR
+    ============================================================ -->
+    <section class="latest-section" id="latest">
+      <div class="container">
+        <div class="main-sidebar-layout">
+
+          <!-- ---- MAIN CONTENT ---- -->
+          <div class="main-content-area">
+
+            <!-- Latest News Grid -->
+            <div class="section-header">
+              <h2 class="section-title"><span>آخر</span> الأخبار</h2>
+              <a href="#" class="view-all-link">عرض الكل <i class="fas fa-arrow-left"></i></a>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="filter-tabs" id="filterTabs">
+              <button class="filter-tab active" data-filter="all">الكل</button>
+              <button class="filter-tab" data-filter="محلية">محلية</button>
+              <button class="filter-tab" data-filter="عالمية">عالمية</button>
+              <button class="filter-tab" data-filter="اقتصاد">اقتصاد</button>
+              <button class="filter-tab" data-filter="رياضة">رياضة</button>
+              <button class="filter-tab" data-filter="تقنية">تقنية</button>
+            </div>
+
+            <div class="news-grid" id="newsGrid">
+
+              <!-- Card 1 -->
+              <article class="news-card reveal" data-category="محلية">
+                <a href="#" class="card-image-link">
+                  <img src="https://picsum.photos/seed/n1/400/240" alt="خبر محلي" class="card-img" loading="lazy" />
+                  <span class="card-category cat-local">محلية</span>
+                </a>
+                <div class="card-body">
+                  <h3 class="card-title"><a href="#">الحكومة تُطلق مبادرة وطنية لتطوير البنية التحتية الرقمية في جميع المدن</a></h3>
+                  <p class="card-excerpt">أعلنت الحكومة عن خطة شاملة لتطوير شبكات الاتصالات وتوفير الإنترنت عالي السرعة في جميع المناطق الريفية والحضرية.</p>
+                  <div class="card-footer">
+                    <span class="card-date"><i class="far fa-clock"></i> منذ ساعة</span>
+                    <a href="#" class="card-read-more">اقرأ المزيد</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 2 -->
+              <article class="news-card reveal" data-category="عالمية">
+                <a href="#" class="card-image-link">
+                  <img src="https://picsum.photos/seed/n2/400/240" alt="خبر عالمي" class="card-img" loading="lazy" />
+                  <span class="card-category cat-world">عالمية</span>
+                </a>
+                <div class="card-body">
+                  <h3 class="card-title"><a href="#">مجلس الأمن يصوت بالإجماع على قرار تاريخي لوقف إطلاق النار في مناطق النزاع</a></h3>
+                  <p class="card-excerpt">صوّت أعضاء مجلس الأمن الدولي بأغلبية مطلقة على قرار يُلزم جميع الأطراف بوقف الأعمال العدائية فوراً وفتح ممرات إنسانية.</p>
+                  <div class="card-footer">
+                    <span class="card-date"><i class="far fa-clock"></i> منذ 3 ساعات</span>
+                    <a href="#" class="card-read-more">اقرأ المزيد</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 3 -->
+              <article class="news-card reveal" data-category="اقتصاد">
+                <a href="#" class="card-image-link">
+                  <img src="https://picsum.photos/seed/n3/400/240" alt="خبر اقتصادي" class="card-img" loading="lazy" />
+                  <span class="card-category cat-economy">اقتصاد</span>
+                </a>
+                <div class="card-body">
+                  <h3 class="card-title"><a href="#">ارتفاع مؤشرات البورصة إلى مستويات قياسية مدفوعةً بصفقات استحواذ كبرى</a></h3>
+                  <p class="card-excerpt">سجّلت أسواق المال مكاسب استثنائية عقب إعلان سلسلة من صفقات الاندماج والاستحواذ بين كبرى الشركات متعددة الجنسيات.</p>
+                  <div class="card-footer">
+                    <span class="card-date"><i class="far fa-clock"></i> منذ 5 ساعات</span>
+                    <a href="#" class="card-read-more">اقرأ المزيد</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 4 -->
+              <article class="news-card reveal" data-category="رياضة">
+                <a href="#" class="card-image-link">
+                  <img src="https://picsum.photos/seed/n4/400/240" alt="خبر رياضي" class="card-img" loading="lazy" />
+                  <span class="card-category cat-sports">رياضة</span>
+                </a>
+                <div class="card-body">
+                  <h3 class="card-title"><a href="#">نجم كرة القدم العربي يُتوّج بجائزة أفضل لاعب في العالم للعام الثالث على التوالي</a></h3>
+                  <p class="card-excerpt">حصد اللاعب الدولي الجائزة الأرفع في عالم كرة القدم خلال حفل مهيب حضره نخبة من نجوم الملاعب العالمية.</p>
+                  <div class="card-footer">
+                    <span class="card-date"><i class="far fa-clock"></i> منذ 7 ساعات</span>
+                    <a href="#" class="card-read-more">اقرأ المزيد</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 5 -->
+              <article class="news-card reveal" data-category="تقنية">
+                <a href="#" class="card-image-link">
+                  <img src="https://picsum.photos/seed/n5/400/240" alt="خبر تقني" class="card-img" loading="lazy" />
+                  <span class="card-category cat-tech">تقنية</span>
+                </a>
+                <div class="card-body">
+                  <h3 class="card-title"><a href="#">إطلاق أول هاتف ذكي عربي الصنع بمواصفات عالمية وسعر تنافسي مناسب</a></h3>
+                  <p class="card-excerpt">كشفت شركة التقنية العربية عن هاتفها الذكي الجديد الذي يجمع بين التصميم الأنيق والمواصفات التقنية المتطورة بسعر في متناول الجميع.</p>
+                  <div class="card-footer">
+                    <span class="card-date"><i class="far fa-clock"></i> منذ 9 ساعات</span>
+                    <a href="#" class="card-read-more">اقرأ المزيد</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 6 -->
+              <article class="news-card reveal" data-category="محلية">
+                <a href="#" class="card-image-link">
+                  <img src="https://picsum.photos/seed/n6/400/240" alt="خبر محلي" class="card-img" loading="lazy" />
+                  <span class="card-category cat-local">محلية</span>
+                </a>
+                <div class="card-body">
+                  <h3 class="card-title"><a href="#">افتتاح مستشفى جامعي ضخم يُقدم خدمات طبية متخصصة للمواطنين مجاناً</a></h3>
+                  <p class="card-excerpt">أفتتح رئيس الوزراء مجمعاً طبياً متكاملاً يضم أكثر من ألف سرير ومراكز متخصصة في جراحة القلب والأورام والأطفال.</p>
+                  <div class="card-footer">
+                    <span class="card-date"><i class="far fa-clock"></i> منذ 11 ساعة</span>
+                    <a href="#" class="card-read-more">اقرأ المزيد</a>
+                  </div>
+                </div>
+              </article>
+
+            </div><!-- /news-grid -->
+          </div><!-- /main-content-area -->
+
+          <!-- ---- SIDEBAR ---- -->
+          <aside class="sidebar">
+
+            <!-- Trending -->
+            <div class="widget trending-widget">
+              <div class="widget-header">
+                <h3 class="widget-title"><i class="fas fa-fire"></i> الأكثر قراءة</h3>
+              </div>
+              <ol class="trending-list">
+                <li class="trending-item">
+                  <span class="trend-num">01</span>
+                  <div class="trend-info">
+                    <a href="#" class="trend-title">اكتشاف احتياطيات نفطية ضخمة تُعادل عشرة مليارات برميل في مناطق جديدة</a>
+                    <span class="trend-meta"><i class="far fa-eye"></i> 48,200 مشاهدة</span>
+                  </div>
+                </li>
+                <li class="trending-item">
+                  <span class="trend-num">02</span>
+                  <div class="trend-info">
+                    <a href="#" class="trend-title">انتخاب رئيس جديد للاتحاد العربي بأغلبية ساحقة في تصويت تاريخي</a>
+                    <span class="trend-meta"><i class="far fa-eye"></i> 31,500 مشاهدة</span>
+                  </div>
+                </li>
+                <li class="trending-item">
+                  <span class="trend-num">03</span>
+                  <div class="trend-info">
+                    <a href="#" class="trend-title">إنجاز علمي عربي بارز: اكتشاف دواء فعّال لأحد أمراض المناعة المزمنة</a>
+                    <span class="trend-meta"><i class="far fa-eye"></i> 27,900 مشاهدة</span>
+                  </div>
+                </li>
+                <li class="trending-item">
+                  <span class="trend-num">04</span>
+                  <div class="trend-info">
+                    <a href="#" class="trend-title">قرار مجلس الوزراء بتخفيض أسعار الكهرباء والمياه بنسبة 30% فورياً</a>
+                    <span class="trend-meta"><i class="far fa-eye"></i> 22,100 مشاهدة</span>
+                  </div>
+                </li>
+                <li class="trending-item">
+                  <span class="trend-num">05</span>
+                  <div class="trend-info">
+                    <a href="#" class="trend-title">الكشف عن مدينة أثرية مطمورة تعود لأكثر من ثلاثة آلاف عام قبل الميلاد</a>
+                    <span class="trend-meta"><i class="far fa-eye"></i> 19,700 مشاهدة</span>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <!-- Weather Widget -->
+            <div class="widget weather-widget">
+              <div class="widget-header">
+                <h3 class="widget-title"><i class="fas fa-cloud-sun"></i> الطقس اليوم</h3>
+              </div>
+              <div class="weather-content">
+                <div class="weather-main">
+                  <div class="weather-icon"><i class="fas fa-sun"></i></div>
+                  <div class="weather-temp">32°</div>
+                  <div class="weather-city">القاهرة</div>
+                </div>
+                <div class="weather-details">
+                  <div class="weather-detail"><i class="fas fa-wind"></i> <span>18 كم/س</span></div>
+                  <div class="weather-detail"><i class="fas fa-tint"></i> <span>45%</span></div>
+                  <div class="weather-detail"><i class="fas fa-eye"></i> <span>مشمس</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ad Widget -->
+            <div class="widget ad-widget">
+              <div class="ad-placeholder">
+                <span>مساحة إعلانية</span>
+                <small>300 × 250</small>
+              </div>
+            </div>
+
+            <!-- Tags Widget -->
+            <div class="widget tags-widget">
+              <div class="widget-header">
+                <h3 class="widget-title"><i class="fas fa-tags"></i> الوسوم الشائعة</h3>
+              </div>
+              <div class="tags-cloud">
+                <a href="#" class="tag">سياسة</a>
+                <a href="#" class="tag">اقتصاد</a>
+                <a href="#" class="tag">رياضة</a>
+                <a href="#" class="tag">تقنية</a>
+                <a href="#" class="tag">صحة</a>
+                <a href="#" class="tag">طاقة</a>
+                <a href="#" class="tag">بيئة</a>
+                <a href="#" class="tag">تعليم</a>
+                <a href="#" class="tag">ثقافة</a>
+                <a href="#" class="tag">مجتمع</a>
+                <a href="#" class="tag">قانون</a>
+                <a href="#" class="tag">أمن</a>
+              </div>
+            </div>
+
+          </aside><!-- /sidebar -->
+
+        </div><!-- /main-sidebar-layout -->
+      </div><!-- /container -->
+    </section>
+
+    <!-- ============================================================
+         LOCAL NEWS SECTION
+    ============================================================ -->
+    <section class="category-section" id="local">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title cat-marker local-marker"><span>أخبار</span> محلية</h2>
+          <a href="#" class="view-all-link">عرض الكل <i class="fas fa-arrow-left"></i></a>
+        </div>
+        <div class="featured-grid">
+          <article class="featured-big reveal">
+            <a href="#" class="featured-img-link">
+              <img src="https://picsum.photos/seed/local1/700/420" alt="خبر محلي كبير" loading="lazy" />
+              <span class="featured-cat cat-local">محلية</span>
+            </a>
+            <div class="featured-body">
+              <h2 class="featured-title"><a href="#">انطلاق مبادرة "مدن المستقبل" لتحويل عشر مدن رئيسية إلى نماذج حضرية ذكية وصديقة للبيئة</a></h2>
+              <p class="featured-excerpt">تهدف المبادرة الكبرى إلى دمج تقنيات إنترنت الأشياء والذكاء الاصطناعي في إدارة المرافق العامة والنقل والطاقة لتقليل الانبعاثات وتحسين جودة الحياة.</p>
+              <div class="featured-meta">
+                <span><i class="far fa-clock"></i> منذ 2 ساعة</span>
+                <span><i class="far fa-comment"></i> 145 تعليق</span>
+              </div>
+              <a href="#" class="btn-read-more sm">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+            </div>
+          </article>
+          <div class="featured-list">
+            <article class="mini-card reveal">
+              <a href="#" class="mini-img-link"><img src="https://picsum.photos/seed/local2/200/130" alt="" loading="lazy" /></a>
+              <div class="mini-body">
+                <span class="mini-cat cat-local">محلية</span>
+                <h4 class="mini-title"><a href="#">وزارة التعليم تُعلن خطة لرقمنة المناهج وإدخال البرمجة مادةً إلزامية</a></h4>
+                <span class="mini-date"><i class="far fa-clock"></i> منذ 4 ساعات</span>
+              </div>
+            </article>
+            <article class="mini-card reveal">
+              <a href="#" class="mini-img-link"><img src="https://picsum.photos/seed/local3/200/130" alt="" loading="lazy" /></a>
+              <div class="mini-body">
+                <span class="mini-cat cat-local">محلية</span>
+                <h4 class="mini-title"><a href="#">افتتاح محطة قطار سريع تربط المدينتين الكبريين في ثلاث ساعات</a></h4>
+                <span class="mini-date"><i class="far fa-clock"></i> منذ 6 ساعات</span>
+              </div>
+            </article>
+            <article class="mini-card reveal">
+              <a href="#" class="mini-img-link"><img src="https://picsum.photos/seed/local4/200/130" alt="" loading="lazy" /></a>
+              <div class="mini-body">
+                <span class="mini-cat cat-local">محلية</span>
+                <h4 class="mini-title"><a href="#">الحكومة تُقرّ حزمة دعم اجتماعي جديدة تستهدف مليون أسرة محتاجة</a></h4>
+                <span class="mini-date"><i class="far fa-clock"></i> منذ 8 ساعات</span>
+              </div>
+            </article>
+            <article class="mini-card reveal">
+              <a href="#" class="mini-img-link"><img src="https://picsum.photos/seed/local5/200/130" alt="" loading="lazy" /></a>
+              <div class="mini-body">
+                <span class="mini-cat cat-local">محلية</span>
+                <h4 class="mini-title"><a href="#">إطلاق برنامج القروض الميسّرة لدعم الشباب في تأسيس المشاريع الصغيرة</a></h4>
+                <span class="mini-date"><i class="far fa-clock"></i> منذ 10 ساعات</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         WORLD NEWS SECTION
+    ============================================================ -->
+    <section class="category-section bg-alt" id="world">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title cat-marker world-marker"><span>أخبار</span> عالمية</h2>
+          <a href="#" class="view-all-link">عرض الكل <i class="fas fa-arrow-left"></i></a>
+        </div>
+        <div class="three-col-grid">
+          <article class="news-card reveal" data-category="عالمية">
+            <a href="#" class="card-image-link">
+              <img src="https://picsum.photos/seed/w1/400/240" alt="" class="card-img" loading="lazy" />
+              <span class="card-category cat-world">عالمية</span>
+            </a>
+            <div class="card-body">
+              <h3 class="card-title"><a href="#">الاتحاد الأوروبي يُبرم اتفاقية شراكة استراتيجية مع دول الخليج تشمل الطاقة والتجارة</a></h3>
+              <p class="card-excerpt">وُقِّعت الاتفاقية خلال قمة رفيعة المستوى تضمّنت محاور التعاون في الأمن الغذائي وصفقات الطاقة المتجددة.</p>
+              <div class="card-footer">
+                <span class="card-date"><i class="far fa-clock"></i> منذ 2 ساعة</span>
+                <a href="#" class="card-read-more">اقرأ المزيد</a>
+              </div>
+            </div>
+          </article>
+          <article class="news-card reveal" data-category="عالمية">
+            <a href="#" class="card-image-link">
+              <img src="https://picsum.photos/seed/w2/400/240" alt="" class="card-img" loading="lazy" />
+              <span class="card-category cat-world">عالمية</span>
+            </a>
+            <div class="card-body">
+              <h3 class="card-title"><a href="#">الأمم المتحدة تُصدر تقريراً مقلقاً حول ارتفاع مستويات الفقر في القارة الأفريقية</a></h3>
+              <p class="card-excerpt">كشف التقرير السنوي أن أكثر من ثلاثمئة مليون شخص يرزحون تحت خط الفقر المدقع رغم النمو الاقتصادي المسجَّل.</p>
+              <div class="card-footer">
+                <span class="card-date"><i class="far fa-clock"></i> منذ 5 ساعات</span>
+                <a href="#" class="card-read-more">اقرأ المزيد</a>
+              </div>
+            </div>
+          </article>
+          <article class="news-card reveal" data-category="عالمية">
+            <a href="#" class="card-image-link">
+              <img src="https://picsum.photos/seed/w3/400/240" alt="" class="card-img" loading="lazy" />
+              <span class="card-category cat-world">عالمية</span>
+            </a>
+            <div class="card-body">
+              <h3 class="card-title"><a href="#">وكالة ناسا تُعلن عن بعثة مأهولة إلى المريخ بحلول عام 2035 بشراكة دولية</a></h3>
+              <p class="card-excerpt">أعلنت الوكالة الأمريكية عن تحالف فضائي يضم ست دول لإرسال أول رحلة مأهولة إلى الكوكب الأحمر ضمن خطة تاريخية.</p>
+              <div class="card-footer">
+                <span class="card-date"><i class="far fa-clock"></i> منذ 8 ساعات</span>
+                <a href="#" class="card-read-more">اقرأ المزيد</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ECONOMY + SPORTS (TWO-COL LAYOUT)
+    ============================================================ -->
+    <section class="two-cat-section">
+      <div class="container">
+        <div class="two-cat-grid">
+
+          <!-- Economy -->
+          <div class="cat-col" id="economy">
+            <div class="section-header">
+              <h2 class="section-title cat-marker econ-marker"><span>الاقتصاد</span></h2>
+              <a href="#" class="view-all-link">عرض الكل</a>
+            </div>
+            <article class="mini-card horizontal reveal">
+              <a href="#" class="mini-img-link"><img src="https://picsum.photos/seed/eco1/160/110" alt="" loading="lazy" /></a>
+              <div class="mini-body">
+                <h4 class="mini-title"><a href="#">تراجع أسعار النفط عالمياً وسط توقعات بانخفاض الطلب الصناعي</a></h4>
+                <span class="mini-date"><i class="far fa-clock"></i> منذ ساعة</span>
+              </div>
+            </article>
+            <article class="mini-card horizontal reveal">
+              <a href="#" class="mini-img-link"><img src="https://picsum.photos/seed/eco2/160/110" alt="" loading="lazy" /></a>
+              <div class="mini-body">
+                <h4 class="mini-title"><a href="#">البنوك المركزية تُحكم التنسيق لمواجهة موجة التضخم الجديدة</a></h4>
+                <span class="mini-date"><i class="far fa-clock"></i> منذ 3 ساعات</span>
+              </div>
+            </article>
+            <article class="mini-card horizontal reveal">
+              <a href="#" class="mini-img-link"><img src="https://picsum.photos/seed/eco3/160/110" alt="" loading="lazy" /></a>
+              <div class="mini-body">
+                <h4 class="mini-title"><a href="#">استثمارات أجنبية بقيمة 8 مليارات دولار تتدفق على القطاع الصناعي</a></h4>
+                <span class="mini-date"><i class="far fa-clock"></i> منذ 6 ساعات</span>
+              </div>
+            </article>
+            <article class="mini-card horizontal reveal">
+              <a href="#" class="mini-img-link"><img src="https://picsum.photos/seed/eco4/160/110" alt="" loading="lazy" /></a>
+              <div class="mini-body">
+                <h4 class="mini-title"><a href="#">قطاع التجزئة يُسجّل نمواً بنسبة 12% في الربع الأخير من العام</a></h4>
+                <span class="mini-date"><i class="far fa-clock"></i> منذ 9 ساعات</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Sports -->
+          <div class="cat-col" id="sports">
+            <div class="section-header">
+              <h2 class="section-title cat-marker sports-marker"><span>الرياضة</span></h2>
+              <a href="#" class="view-all-link">عرض الكل</a>
+            </div>
+            <article class="mini-card horizontal reveal">
+              <a href="#" class="mini-img-link"><img src="https://picsum.photos/seed/sp1/160/110" alt="" loading="lazy" /></a>
+              <div class="mini-body">
+                <h4 class="mini-title"><a href="#">الأهلي يتوّج بلقب دوري الأبطال للمرة السادسة في تاريخه بفوز مثير</a></h4>
+                <span class="mini-date"><i class="far fa-clock"></i> منذ 2 ساعة</span>
+              </div>
+            </article>
+            <article class="mini-card horizontal reveal">
+              <a href="#" class="mini-img-link"><img src="https://picsum.photos/seed/sp2/160/110" alt="" loading="lazy" /></a>
+              <div class="mini-body">
+                <h4 class="mini-title"><a href="#">سباق الفورمولا 1 يُقام على أرض عربية للمرة الأولى أمام 120 ألف مشجع</a></h4>
+                <span class="mini-date"><i class="far fa-clock"></i> منذ 4 ساعات</span>
+              </div>
+            </article>
+            <article class="mini-card horizontal reveal">
+              <a href="#" class="mini-img-link"><img src="https://picsum.photos/seed/sp3/160/110" alt="" loading="lazy" /></a>
+              <div class="mini-body">
+                <h4 class="mini-title"><a href="#">لاعب التنس العربي يتأهل لنهائي بطولة رولان غاروس بعد انتصار دراماتيكي</a></h4>
+                <span class="mini-date"><i class="far fa-clock"></i> منذ 7 ساعات</span>
+              </div>
+            </article>
+            <article class="mini-card horizontal reveal">
+              <a href="#" class="mini-img-link"><img src="https://picsum.photos/seed/sp4/160/110" alt="" loading="lazy" /></a>
+              <div class="mini-body">
+                <h4 class="mini-title"><a href="#">المنتخب الوطني يُسقط غريمه التاريخي في مباراة ودية مثيرة</a></h4>
+                <span class="mini-date"><i class="far fa-clock"></i> منذ 10 ساعات</span>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TECH NEWS SECTION
+    ============================================================ -->
+    <section class="category-section bg-dark-alt" id="tech">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title cat-marker tech-marker"><span>التقنية</span> والابتكار</h2>
+          <a href="#" class="view-all-link">عرض الكل <i class="fas fa-arrow-left"></i></a>
+        </div>
+        <div class="tech-grid">
+          <article class="tech-card reveal">
+            <div class="tech-icon-wrap"><i class="fas fa-robot"></i></div>
+            <img src="https://picsum.photos/seed/t1/500/300" alt="" loading="lazy" />
+            <div class="tech-body">
+              <span class="card-category cat-tech">ذكاء اصطناعي</span>
+              <h3><a href="#">نموذج لغوي عربي يتفوق على نظيراته العالمية في اختبارات الفهم والاستيعاب</a></h3>
+              <div class="card-footer">
+                <span class="card-date"><i class="far fa-clock"></i> منذ 3 ساعات</span>
+                <a href="#" class="card-read-more">اقرأ المزيد</a>
+              </div>
+            </div>
+          </article>
+          <article class="tech-card reveal">
+            <div class="tech-icon-wrap"><i class="fas fa-satellite"></i></div>
+            <img src="https://picsum.photos/seed/t2/500/300" alt="" loading="lazy" />
+            <div class="tech-body">
+              <span class="card-category cat-tech">فضاء</span>
+              <h3><a href="#">رائد فضاء عربي يُكمل مهمة علمية تاريخية على متن محطة الفضاء الدولية</a></h3>
+              <div class="card-footer">
+                <span class="card-date"><i class="far fa-clock"></i> منذ 5 ساعات</span>
+                <a href="#" class="card-read-more">اقرأ المزيد</a>
+              </div>
+            </div>
+          </article>
+          <article class="tech-card reveal">
+            <div class="tech-icon-wrap"><i class="fas fa-dna"></i></div>
+            <img src="https://picsum.photos/seed/t3/500/300" alt="" loading="lazy" />
+            <div class="tech-body">
+              <span class="card-category cat-tech">علوم</span>
+              <h3><a href="#">علماء عرب يطوّرون مادة جديدة تتحمل الحرارة الشديدة في تطبيقات الطاقة النووية</a></h3>
+              <div class="card-footer">
+                <span class="card-date"><i class="far fa-clock"></i> منذ 8 ساعات</span>
+                <a href="#" class="card-read-more">اقرأ المزيد</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         OPINION & ANALYSIS SECTION
+    ============================================================ -->
+    <section class="opinion-section" id="opinion">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title"><span>رأي</span> وتحليلات</h2>
+          <a href="#" class="view-all-link">عرض الكل <i class="fas fa-arrow-left"></i></a>
+        </div>
+        <div class="opinion-grid">
+          <article class="opinion-card reveal">
+            <div class="opinion-author">
+              <img src="https://picsum.photos/seed/auth1/80/80" alt="كاتب" class="author-avatar" loading="lazy" />
+              <div class="author-info">
+                <strong>د. أحمد المنصوري</strong>
+                <span>خبير في الاقتصاد السياسي</span>
+              </div>
+            </div>
+            <h3 class="opinion-title"><a href="#">التحولات الجيوسياسية في الشرق الأوسط: قراءة في مسارات المرحلة القادمة</a></h3>
+            <p class="opinion-excerpt">يرصد الكاتب في تحليل مُعمَّق مؤشرات إعادة رسم خارطة التحالفات الإقليمية في ظل التحولات الدراماتيكية التي تشهدها المنطقة.</p>
+            <a href="#" class="opinion-read-more">اقرأ المقال <i class="fas fa-arrow-left"></i></a>
+          </article>
+          <article class="opinion-card reveal">
+            <div class="opinion-author">
+              <img src="https://picsum.photos/seed/auth2/80/80" alt="كاتبة" class="author-avatar" loading="lazy" />
+              <div class="author-info">
+                <strong>أ. سارة الزبيدي</strong>
+                <span>محللة اقتصادية</span>
+              </div>
+            </div>
+            <h3 class="opinion-title"><a href="#">اقتصاد ما بعد النفط: هل نحن مستعدون فعلاً لمرحلة التحول الكبير؟</a></h3>
+            <p class="opinion-excerpt">تتناول الكاتبة بجرأة التحديات الحقيقية لتنويع الاقتصاد وتجارب الدول التي نجحت وأخرى أخفقت في هذا الرهان الصعب.</p>
+            <a href="#" class="opinion-read-more">اقرأ المقال <i class="fas fa-arrow-left"></i></a>
+          </article>
+          <article class="opinion-card reveal">
+            <div class="opinion-author">
+              <img src="https://picsum.photos/seed/auth3/80/80" alt="كاتب" class="author-avatar" loading="lazy" />
+              <div class="author-info">
+                <strong>م. خالد الرشيد</strong>
+                <span>خبير أمن المعلومات</span>
+              </div>
+            </div>
+            <h3 class="opinion-title"><a href="#">الحرب الرقمية القادمة: لماذا يجب أن يُصبح الأمن السيبراني أولوية قصوى؟</a></h3>
+            <p class="opinion-excerpt">يُحذّر الكاتب من الهشاشة الرقمية العربية ويدعو إلى بناء استراتيجية دفاع إلكترونية متكاملة تحمي البنى التحتية الحيوية.</p>
+            <a href="#" class="opinion-read-more">اقرأ المقال <i class="fas fa-arrow-left"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIDEO / PODCAST SECTION
+    ============================================================ -->
+    <section class="video-section" id="video">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title"><span>فيديو</span> ومحتوى مرئي</h2>
+          <a href="#" class="view-all-link">عرض الكل <i class="fas fa-arrow-left"></i></a>
+        </div>
+        <div class="video-grid">
+          <article class="video-card featured-video reveal">
+            <div class="video-thumb">
+              <img src="https://picsum.photos/seed/vid1/700/400" alt="فيديو" loading="lazy" />
+              <button class="play-btn" aria-label="تشغيل الفيديو"><i class="fas fa-play"></i></button>
+              <span class="video-duration">12:34</span>
+              <span class="card-category cat-world">مقابلة خاصة</span>
+            </div>
+            <div class="video-body">
+              <h3><a href="#">حوار حصري مع وزير الخارجية حول مسار المفاوضات ومستجدات الملف الإقليمي</a></h3>
+              <p>في مقابلة استثنائية يكشف الوزير تفاصيل جولة المباحثات الأخيرة وآفاق التسوية الدبلوماسية المنتظرة.</p>
+              <div class="card-footer">
+                <span class="card-date"><i class="far fa-clock"></i> منذ 3 ساعات</span>
+                <span><i class="far fa-eye"></i> 62,000 مشاهدة</span>
+              </div>
+            </div>
+          </article>
+          <div class="video-list">
+            <article class="video-mini reveal">
+              <div class="video-mini-thumb">
+                <img src="https://picsum.photos/seed/vid2/300/180" alt="" loading="lazy" />
+                <button class="play-btn-sm"><i class="fas fa-play"></i></button>
+                <span class="video-duration">08:20</span>
+              </div>
+              <div class="video-mini-body">
+                <h4><a href="#">تقرير: كيف تُغيّر الطاقة الشمسية خريطة الاستهلاك العالمي؟</a></h4>
+                <span class="mini-date"><i class="far fa-clock"></i> منذ 5 ساعات</span>
+              </div>
+            </article>
+            <article class="video-mini reveal">
+              <div class="video-mini-thumb">
+                <img src="https://picsum.photos/seed/vid3/300/180" alt="" loading="lazy" />
+                <button class="play-btn-sm"><i class="fas fa-play"></i></button>
+                <span class="video-duration">15:45</span>
+              </div>
+              <div class="video-mini-body">
+                <h4><a href="#">بودكاست "مستقبلنا": ضيف استثنائي يتحدث عن رحلة الابتكار في الوطن العربي</a></h4>
+                <span class="mini-date"><i class="far fa-clock"></i> منذ 8 ساعات</span>
+              </div>
+            </article>
+            <article class="video-mini reveal">
+              <div class="video-mini-thumb">
+                <img src="https://picsum.photos/seed/vid4/300/180" alt="" loading="lazy" />
+                <button class="play-btn-sm"><i class="fas fa-play"></i></button>
+                <span class="video-duration">06:10</span>
+              </div>
+              <div class="video-mini-body">
+                <h4><a href="#">تحقيق ميداني: واقع التعليم في المناطق النائية وأبطال يصنعون الفارق</a></h4>
+                <span class="mini-date"><i class="far fa-clock"></i> منذ 12 ساعة</span>
+              </div>
+            </article>
+            <article class="video-mini reveal">
+              <div class="video-mini-thumb">
+                <img src="https://picsum.photos/seed/vid5/300/180" alt="" loading="lazy" />
+                <button class="play-btn-sm"><i class="fas fa-play"></i></button>
+                <span class="video-duration">22:15</span>
+              </div>
+              <div class="video-mini-body">
+                <h4><a href="#">وثائقي: مائة عام على الثورة الصناعية الكبرى — الدرس الذي لم نتعلمه</a></h4>
+                <span class="mini-date"><i class="far fa-clock"></i> البارحة</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         NEWSLETTER SECTION
+    ============================================================ -->
+    <section class="newsletter-section" id="newsletter">
+      <div class="newsletter-bg">
+        <div class="container">
+          <div class="newsletter-inner reveal">
+            <div class="newsletter-icon"><i class="fas fa-envelope-open-text"></i></div>
+            <h2>اشترك في نشرتنا الإخبارية</h2>
+            <p>احصل على آخر الأخبار والتحليلات مباشرةً في بريدك الإلكتروني كل صباح</p>
+            <form class="newsletter-form" id="newsletterForm" novalidate>
+              <div class="newsletter-inputs">
+                <input type="text" id="nlName" placeholder="اسمك الكريم" />
+                <input type="email" id="nlEmail" placeholder="بريدك الإلكتروني" />
+                <button type="submit" class="btn-subscribe">اشتراك <i class="fas fa-paper-plane"></i></button>
+              </div>
+              <div class="newsletter-msg" id="newsletterMsg"></div>
+            </form>
+            <p class="newsletter-note"><i class="fas fa-shield-alt"></i> بياناتك في أمان تام — لن نشارك بريدك مع أي جهة</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main><!-- /main -->
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+
+          <!-- About -->
+          <div class="footer-col footer-about">
+            <a href="#" class="footer-logo">
+              <i class="fas fa-globe-asia"></i>
+              <span>الأفق نيوز</span>
+            </a>
+            <p>منصة إخبارية عربية رائدة تُغطي الأخبار المحلية والعالمية والتحليلات المتعمقة. نؤمن بحق المواطن في الوصول إلى المعلومة الموثوقة والمحايدة.</p>
+            <div class="footer-social">
+              <a href="#" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" aria-label="تويتر"><i class="fab fa-x-twitter"></i></a>
+              <a href="#" aria-label="انستغرام"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+              <a href="#" aria-label="تيليغرام"><i class="fab fa-telegram-plane"></i></a>
+              <a href="#" aria-label="لينكدإن"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="footer-col">
+            <h4 class="footer-heading">روابط سريعة</h4>
+            <ul class="footer-links">
+              <li><a href="#"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+              <li><a href="#"><i class="fas fa-chevron-left"></i> من نحن</a></li>
+              <li><a href="#"><i class="fas fa-chevron-left"></i> الأرشيف الإخباري</a></li>
+              <li><a href="#"><i class="fas fa-chevron-left"></i> الفريق التحريري</a></li>
+              <li><a href="#"><i class="fas fa-chevron-left"></i> الإعلان معنا</a></li>
+              <li><a href="#"><i class="fas fa-chevron-left"></i> سياسة الخصوصية</a></li>
+              <li><a href="#"><i class="fas fa-chevron-left"></i> شروط الاستخدام</a></li>
+            </ul>
+          </div>
+
+          <!-- Sections -->
+          <div class="footer-col">
+            <h4 class="footer-heading">أقسام الموقع</h4>
+            <ul class="footer-links">
+              <li><a href="#local"><i class="fas fa-chevron-left"></i> أخبار محلية</a></li>
+              <li><a href="#world"><i class="fas fa-chevron-left"></i> أخبار عالمية</a></li>
+              <li><a href="#economy"><i class="fas fa-chevron-left"></i> اقتصاد وأعمال</a></li>
+              <li><a href="#sports"><i class="fas fa-chevron-left"></i> الرياضة</a></li>
+              <li><a href="#tech"><i class="fas fa-chevron-left"></i> تقنية وعلوم</a></li>
+              <li><a href="#opinion"><i class="fas fa-chevron-left"></i> رأي وتحليل</a></li>
+              <li><a href="#video"><i class="fas fa-chevron-left"></i> فيديو وبودكاست</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact -->
+          <div class="footer-col footer-contact">
+            <h4 class="footer-heading">تواصل معنا</h4>
+            <ul class="contact-list">
+              <li><i class="fas fa-map-marker-alt"></i> <span>القاهرة، جمهورية مصر العربية</span></li>
+              <li><i class="fas fa-phone-alt"></i> <span dir="ltr">+20 2 1234 5678</span></li>
+              <li><i class="fas fa-envelope"></i> <span>news@ufuq.news</span></li>
+              <li><i class="fas fa-clock"></i> <span>الدعم 24/7</span></li>
+            </ul>
+            <div class="app-btns">
+              <a href="#" class="app-btn"><i class="fab fa-apple"></i> <span><small>تحميل من</small>App Store</span></a>
+              <a href="#" class="app-btn"><i class="fab fa-google-play"></i> <span><small>تحميل من</small>Google Play</span></a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="footer-bottom-inner">
+          <p>© <span id="footerYear"></span> الأفق نيوز — جميع الحقوق محفوظة</p>
+          <p>صُنع بـ <i class="fas fa-heart" style="color:#e74c3c"></i> للإعلام العربي الحر</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       SCROLL TO TOP BUTTON
+  ============================================================ -->
+  <button class="scroll-top-btn" id="scrollTopBtn" aria-label="العودة للأعلى">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script>
+    /**
+ * الأفق نيوز — script.js
+ * Professional Arabic News Website JavaScript
+ * ============================================================ */
+
+'use strict';
+
+/* ============================================================
+   UTILITY HELPERS
+   ============================================================ */
+const $ = (sel, ctx = document) => ctx.querySelector(sel);
+const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
+
+/* ============================================================
+   1. DATE — Top Bar
+   ============================================================ */
+(function initDate() {
+  const el = $('#currentDate');
+  const footerYear = $('#footerYear');
+  if (!el && !footerYear) return;
+
+  const now = new Date();
+  const options = {
+    weekday: 'long', year: 'numeric',
+    month: 'long', day: 'numeric'
+  };
+  const arabicDate = now.toLocaleDateString('ar-EG', options);
+
+  if (el) el.textContent = arabicDate;
+  if (footerYear) footerYear.textContent = now.getFullYear();
+})();
+
+/* ============================================================
+   2. DARK MODE TOGGLE
+   ============================================================ */
+(function initDarkMode() {
+  const body = document.body;
+  const btn = $('#darkModeToggle');
+  const icon = $('#darkModeIcon');
+
+  // Restore saved preference
+  const saved = localStorage.getItem('ufuq-theme');
+  if (saved === 'dark') {
+    body.classList.add('dark-mode');
+    body.classList.remove('light-mode');
+    if (icon) { icon.classList.remove('fa-moon'); icon.classList.add('fa-sun'); }
+  }
+
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    const isDark = body.classList.toggle('dark-mode');
+    body.classList.toggle('light-mode', !isDark);
+    localStorage.setItem('ufuq-theme', isDark ? 'dark' : 'light');
+    if (icon) {
+      icon.classList.toggle('fa-moon', !isDark);
+      icon.classList.toggle('fa-sun', isDark);
+    }
+  });
+})();
+
+/* ============================================================
+   3. STICKY NAV — Add shadow on scroll
+   ============================================================ */
+(function initStickyNav() {
+  const nav = $('#mainNav');
+  if (!nav) return;
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      nav.style.boxShadow = '0 4px 25px rgba(0,0,0,.25)';
+    } else {
+      nav.style.boxShadow = '';
+    }
+  }, { passive: true });
+})();
+
+/* ============================================================
+   4. MOBILE MENU
+   ============================================================ */
+(function initMobileMenu() {
+  const hamburger   = $('#hamburger');
+  const mobileMenu  = $('#mobileMenu');
+  const mobileClose = $('#mobileClose');
+  const overlay     = $('#menuOverlay');
+
+  if (!hamburger || !mobileMenu) return;
+
+  function openMenu() {
+    mobileMenu.classList.add('open');
+    overlay.classList.add('open');
+    hamburger.classList.add('open');
+    hamburger.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMenu() {
+    mobileMenu.classList.remove('open');
+    overlay.classList.remove('open');
+    hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.contains('open') ? closeMenu() : openMenu();
+  });
+
+  if (mobileClose) mobileClose.addEventListener('click', closeMenu);
+  if (overlay)     overlay.addEventListener('click', closeMenu);
+
+  // Close on nav link click
+  $$('.mobile-nav-list a').forEach(a => a.addEventListener('click', closeMenu));
+
+  // Close on Escape key
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeMenu();
+  });
+})();
+
+/* ============================================================
+   5. HERO SLIDER
+   ============================================================ */
+(function initSlider() {
+  const slides     = $$('.hero-slide');
+  const dotsWrap   = $('#sliderDots');
+  const prevBtn    = $('#sliderPrev');
+  const nextBtn    = $('#sliderNext');
+
+  if (!slides.length) return;
+
+  let current = 0;
+  let timer   = null;
+  const DURATION = 6000;
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', `الشريحة ${i + 1}`);
+    dot.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(dot);
+  });
+
+  function goTo(idx) {
+    slides[current].classList.remove('active');
+    $$('.slider-dot')[current].classList.remove('active');
+
+    current = (idx + slides.length) % slides.length;
+
+    slides[current].classList.add('active');
+    $$('.slider-dot')[current].classList.add('active');
+
+    resetTimer();
+  }
+
+  function next() { goTo(current + 1); }
+  function prev() { goTo(current - 1); }
+
+  function resetTimer() {
+    clearInterval(timer);
+    timer = setInterval(next, DURATION);
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', prev);
+  if (nextBtn) nextBtn.addEventListener('click', next);
+
+  // Touch / swipe support
+  let touchStartX = 0;
+  const sliderEl = $('#heroSlider');
+  if (sliderEl) {
+    sliderEl.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    sliderEl.addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 50) {
+        diff > 0 ? next() : prev();
+      }
+    }, { passive: true });
+  }
+
+  // Pause on hover
+  if (sliderEl) {
+    sliderEl.addEventListener('mouseenter', () => clearInterval(timer));
+    sliderEl.addEventListener('mouseleave', resetTimer);
+  }
+
+  // Start
+  resetTimer();
+})();
+
+/* ============================================================
+   6. NEWS FILTER TABS
+   ============================================================ */
+(function initFilterTabs() {
+  const tabs  = $$('.filter-tab');
+  const cards = $$('#newsGrid .news-card');
+
+  if (!tabs.length) return;
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      const filter = tab.dataset.filter;
+
+      cards.forEach(card => {
+        const cat = card.dataset.category || '';
+        if (filter === 'all' || cat === filter) {
+          card.style.display = '';
+          setTimeout(() => card.classList.add('visible'), 20);
+        } else {
+          card.style.display = 'none';
+          card.classList.remove('visible');
+        }
+      });
+    });
+  });
+})();
+
+/* ============================================================
+   7. SEARCH OVERLAY
+   ============================================================ */
+(function initSearch() {
+  const overlay     = $('#searchOverlay');
+  const triggerBtn  = $('#searchTrigger');
+  const closeBtn    = $('#searchCloseBtn');
+  const input       = $('#searchInput');
+  const submitBtn   = $('#searchSubmitBtn');
+  const resultsEl   = $('#searchResults');
+
+  if (!overlay) return;
+
+  // -- Collect all searchable content from the page --
+  const searchableItems = [];
+
+  $$('.news-card, .mini-card, .opinion-card, .featured-big, .tech-card, .video-card, .video-mini').forEach(el => {
+    const title   = el.querySelector('h2, h3, h4')?.textContent?.trim() || '';
+    const excerpt = el.querySelector('p, .card-excerpt, .opinion-excerpt, .featured-excerpt')?.textContent?.trim() || '';
+    const cat     = el.querySelector('.card-category, .mini-cat, .slide-category')?.textContent?.trim() || '';
+    const date    = el.querySelector('.card-date, .mini-date')?.textContent?.trim() || '';
+
+    if (title) {
+      searchableItems.push({ title, excerpt, cat, date });
+    }
+  });
+
+  function openSearch() {
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => input?.focus(), 200);
+  }
+
+  function closeSearch() {
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    if (resultsEl) resultsEl.innerHTML = '';
+    if (input) input.value = '';
+  }
+
+  function doSearch() {
+    const query = input.value.trim().toLowerCase();
+    if (!query) { resultsEl.innerHTML = ''; return; }
+
+    const matched = searchableItems.filter(item =>
+      item.title.toLowerCase().includes(query) ||
+      item.excerpt.toLowerCase().includes(query) ||
+      item.cat.toLowerCase().includes(query)
+    );
+
+    if (!matched.length) {
+      resultsEl.innerHTML = `<p class="search-no-result">لا توجد نتائج لـ "<strong>${escapeHtml(input.value)}</strong>"</p>`;
+      return;
+    }
+
+    resultsEl.innerHTML = matched.slice(0, 8).map(item => `
+      <div class="search-result-item">
+        <h4>${highlight(escapeHtml(item.title), query)}</h4>
+        <p>${item.cat ? `[${escapeHtml(item.cat)}] ` : ''}${escapeHtml(item.excerpt.substring(0, 120))}${item.excerpt.length > 120 ? '…' : ''}</p>
+      </div>
+    `).join('');
+  }
+
+  function highlight(text, query) {
+    const re = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+    return text.replace(re, '<mark style="background:rgba(255,220,0,.35);color:inherit;">$1</mark>');
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  if (triggerBtn) triggerBtn.addEventListener('click', openSearch);
+  if (closeBtn)  closeBtn.addEventListener('click', closeSearch);
+
+  overlay.addEventListener('click', e => { if (e.target === overlay) closeSearch(); });
+
+  if (input) {
+    input.addEventListener('input', doSearch);
+    input.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
+  }
+
+  if (submitBtn) submitBtn.addEventListener('click', doSearch);
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) closeSearch();
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); openSearch(); }
+  });
+})();
+
+/* ============================================================
+   8. NEWSLETTER FORM VALIDATION
+   ============================================================ */
+(function initNewsletter() {
+  const form   = $('#newsletterForm');
+  const msg    = $('#newsletterMsg');
+  const emailI = $('#nlEmail');
+  const nameI  = $('#nlName');
+
+  if (!form) return;
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+
+    const name  = nameI?.value.trim() || '';
+    const email = emailI?.value.trim() || '';
+
+    // Clear previous errors
+    nameI?.classList.remove('error');
+    emailI?.classList.remove('error');
+    msg.className = 'newsletter-msg';
+
+    if (!name) {
+      nameI?.classList.add('error');
+      showMsg('يرجى إدخال اسمك الكريم', 'error');
+      return;
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      emailI?.classList.add('error');
+      showMsg('يرجى إدخال بريد إلكتروني صحيح', 'error');
+      return;
+    }
+
+    // Simulate success
+    const btn = form.querySelector('.btn-subscribe');
+    btn.textContent = 'جارٍ الاشتراك...';
+    btn.disabled = true;
+
+    setTimeout(() => {
+      showMsg(`✅ أهلاً ${name}! تم اشتراكك بنجاح في نشرتنا الإخبارية.`, 'success');
+      form.reset();
+      btn.innerHTML = 'اشتراك <i class="fas fa-paper-plane"></i>';
+      btn.disabled = false;
+    }, 1200);
+  });
+
+  function showMsg(text, type) {
+    msg.textContent = text;
+    msg.className = `newsletter-msg ${type}`;
+  }
+})();
+
+/* ============================================================
+   9. SCROLL-TO-TOP BUTTON
+   ============================================================ */
+(function initScrollTop() {
+  const btn = $('#scrollTopBtn');
+  if (!btn) return;
+
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('visible', window.scrollY > 450);
+  }, { passive: true });
+
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+
+/* ============================================================
+   10. REVEAL ON SCROLL (Intersection Observer)
+   ============================================================ */
+(function initReveal() {
+  const elements = $$('.reveal');
+  if (!elements.length) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        // Stagger siblings in the same grid
+        const siblings = [...entry.target.parentElement.querySelectorAll('.reveal:not(.visible)')];
+        const sibIdx   = siblings.indexOf(entry.target);
+        const delay    = Math.min(sibIdx * 80, 400);
+
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, delay);
+
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: '0px 0px -40px 0px'
+  });
+
+  elements.forEach(el => observer.observe(el));
+})();
+
+/* ============================================================
+   11. ACTIVE NAV LINK ON SCROLL (Spy)
+   ============================================================ */
+(function initNavSpy() {
+  const sections  = $$('section[id], main[id]');
+  const navLinks  = $$('.nav-link');
+  if (!sections.length || !navLinks.length) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        navLinks.forEach(link => {
+          link.closest('.nav-item')?.classList.toggle(
+            'active',
+            link.getAttribute('href') === `#${id}`
+          );
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+
+  sections.forEach(s => observer.observe(s));
+})();
+
+/* ============================================================
+   12. SMOOTH ANCHOR SCROLLING (for nav links)
+   ============================================================ */
+(function initSmoothScroll() {
+  $$('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const targetId = link.getAttribute('href').slice(1);
+      const target   = document.getElementById(targetId);
+      if (!target) return;
+      e.preventDefault();
+
+      const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 56;
+      const offset = target.getBoundingClientRect().top + window.scrollY - navH - 12;
+
+      window.scrollTo({ top: offset, behavior: 'smooth' });
+    });
+  });
+})();
+
+/* ============================================================
+   13. BREAKING NEWS TICKER — Pause on hover
+   ============================================================ */
+(function initTicker() {
+  const track = $('#tickerTrack');
+  if (!track) return;
+
+  const wrapper = track.closest('.ticker-wrapper');
+  if (wrapper) {
+    wrapper.addEventListener('mouseenter', () => {
+      track.style.animationPlayState = 'paused';
+    });
+    wrapper.addEventListener('mouseleave', () => {
+      track.style.animationPlayState = 'running';
+    });
+  }
+})();
+
+/* ============================================================
+   14. CARD IMAGE LAZY LOADING FALLBACK
+   ============================================================ */
+(function initLazyImages() {
+  // Native lazy loading is used via loading="lazy" attribute on images.
+  // This fallback adds a placeholder background while loading.
+  $$('img[loading="lazy"]').forEach(img => {
+    img.style.background = 'var(--bg-alt)';
+    img.addEventListener('load', () => {
+      img.style.background = '';
+    });
+  });
+})();
+
+/* ============================================================
+   15. VIDEO CARDS — Simulate play click
+   ============================================================ */
+(function initVideoPlay() {
+  $$('.play-btn, .play-btn-sm').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      // In a real implementation, this would open a modal or embed player.
+      // For demo purposes, we show a toast.
+      showToast('جارٍ تحميل المقطع المرئي…');
+    });
+  });
+
+  function showToast(text) {
+    const toast = document.createElement('div');
+    toast.textContent = text;
+    Object.assign(toast.style, {
+      position: 'fixed',
+      bottom: '80px',
+      left: '50%',
+      transform: 'translateX(-50%)',
+      background: 'rgba(20,22,38,.95)',
+      color: '#fff',
+      padding: '12px 28px',
+      borderRadius: '30px',
+      fontSize: '.9rem',
+      fontFamily: 'var(--font-main)',
+      zIndex: '9999',
+      boxShadow: '0 4px 20px rgba(0,0,0,.3)',
+      transition: 'opacity .3s',
+      direction: 'rtl',
+    });
+    document.body.appendChild(toast);
+    setTimeout(() => { toast.style.opacity = '0'; }, 2000);
+    setTimeout(() => { toast.remove(); }, 2400);
+  }
+})();
+
+/* ============================================================
+   INIT COMPLETE LOG
+   ============================================================ */
+console.info('%c الأفق نيوز — جاهز للعمل ✓', 'color:#C0392B;font-weight:bold;font-size:14px;');
+  </script>
+</body>
+</html>
